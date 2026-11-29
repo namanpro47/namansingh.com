@@ -13,7 +13,7 @@ const Sidebar = () => {
       {/* MOBILE MENU */}
       <div className="elisc_tm_topbar">
         <div className="topbar_inner">
-          <div className="logo" data-type="image">
+          <div className="logo" data-type="text">
             {" "}
             {/* You can use text or image as logo. data-type values are: "image" and "text"  */}
             <a className="image" href="#">
@@ -51,7 +51,10 @@ const Sidebar = () => {
                   >
                     <a
                       href={`#${menu.href}`}
-                      onClick={() => navChange(menu.href)}
+                      onClick={() => {
+                        navChange(menu.href);
+                        setToggle(false);
+                      }}
                     >
                       {menu.name}
                     </a>
@@ -62,48 +65,18 @@ const Sidebar = () => {
             <div className="social">
               <ul>
                 <li>
-                  <a href="#">
-                    <img
-                      className="svg"
-                      src="img/svg/social/facebook.svg"
-                      alt="image"
-                    />
-                  </a>
-                </li>{" "}
-                <li>
-                  <a href="#">
-                    <img
-                      className="svg"
-                      src="img/svg/social/twitter.svg"
-                      alt="image"
-                    />
-                  </a>
-                </li>{" "}
-                <li>
-                  <a href="#">
-                    <img
-                      className="svg"
-                      src="img/svg/social/instagram.svg"
-                      alt="image"
-                    />
-                  </a>
-                </li>{" "}
-                <li>
-                  <a href="#">
-                    <img
-                      className="svg"
-                      src="img/svg/social/dribbble.svg"
-                      alt="image"
-                    />
+                  <a href="https://www.linkedin.com/in/namansingh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i className="icon-linkedin-1" />
                   </a>
                 </li>
                 <li>
-                  <a href="#">
-                    <img
-                      className="svg"
-                      src="img/svg/social/tik-tok.svg"
-                      alt="image"
-                    />
+                  <a href="https://twitter.com/NamanSinghTech" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <i className="icon-twitter-1" />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://youtube.com/@Naman_Singh" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <i className="icon-youtube-play" />
                   </a>
                 </li>
               </ul>

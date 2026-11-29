@@ -1674,3 +1674,58 @@ body { cursor: auto; }
   .elisc_tm_portfolio_title .buttons a::after { animation: none !important; }
 }
 
+
+/* Decorative blurred glows (portfolio aurora, testimonial/contact accents) drift
+   past the edges. html{overflow-x:hidden} doesn't stop mobile browsers from
+   widening the layout viewport, so clip horizontally here. `clip` (unlike
+   `hidden`) doesn't create a scroll container, so vertical scroll is untouched. */
+.elisc_tm_mainpart {
+  overflow-x: clip;
+}
+
+/* ---------- small-screen fixes (phones) ---------- */
+/* Text logo in the mobile/tablet topbar (the image logo was a blank placeholder) */
+.elisc_tm_topbar .logo .text {
+  font-family: var(--font-inter);
+  font-size: 22px;
+  color: #130f49;
+  text-transform: none;
+}
+@media (max-width: 768px) {
+  .elisc_tm_mobile_menu .social ul li a {
+    font-size: 18px;
+  }
+  /* Hero CTAs: wrap instead of pushing the page wider than the screen */
+  .elisc_tm_home .buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .elisc_tm_home .elisc_tm_button:nth-child(2) {
+    margin-left: 0;
+  }
+  /* Experience cards: stack company/dates above the role */
+  .elisc_tm_experience .short {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .elisc_tm_experience .list ul li .list_inner {
+    padding: 28px 22px;
+  }
+  /* Featured Content card: less nesting padding so videos/posts get the width */
+  .elisc_tm_videos {
+    margin-left: 12px;
+    margin-right: 12px;
+    padding: 40px 12px 40px;
+  }
+  .elisc_tm_videos .tm_content {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  /* Testimonials: desktop side padding left the slider ~135px wide */
+  .elisc_tm_testimonials {
+    padding: 40px 16px 44px;
+  }
+  .elisc_tm_testimonials .swiper-slide .text {
+    padding: 22px 20px 18px;
+  }
+}
