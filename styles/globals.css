@@ -1346,6 +1346,9 @@ body {
   opacity: 0.6;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
+.ns_xp_card .list_inner { cursor: pointer; }
+.ns_xp_card .text p { cursor: text; }
+.ns_xp_card .job h3 a.ns_xp_link { color: inherit; text-decoration: none; }
 .ns_xp_card:hover .job h3 i {
   transform: translate(2px, -2px);
   opacity: 1;

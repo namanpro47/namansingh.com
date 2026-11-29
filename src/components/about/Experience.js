@@ -10,7 +10,7 @@ const experiences = [
     designation: "Senior Software Engineer",
     description: "Early Engineer that built our core AI Prospecting Platform, and AI Sequencing from zero to one. My contributions have evolved Nooks into a multi-product revenue agent platform.",
     link: "https://www.nooks.ai/",
-    accent: "#ff5e7e",
+    accent: "#fb64fa",
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ const experiences = [
     designation: "Software Engineer",
     description: "At Modern Treasury, a Series C FinTech startup for money movement, I built the Ledgers product: a source-of-truth database for transactions and balances in financial platforms.",
     link: "https://www.moderntreasury.com/products/ledgers",
-    accent: "#a5a6ff",
+    accent: "#3a8f73",
   },
   {
     id: 4,
@@ -40,7 +40,7 @@ const experiences = [
     designation: "Founder / CEO",
     description: "Platform for job-seekers to easily apply to companies, cold-email recruiters, and track their applications. Since launching, MassApply has supported 13,000+ total registered users.",
     link: "https://www.massapply.com/",
-    accent: "#ff972d",
+    accent: "#243a8c",
   },
   {
     id: 5,
@@ -66,6 +66,7 @@ const experiences = [
 
 const ExperienceCard = ({ experience }) => {
   const ref = useRef(null);
+  const down = useRef(null);
   const onMove = (e) => {
     const el = ref.current;
     if (!el) return;
@@ -73,10 +74,24 @@ const ExperienceCard = ({ experience }) => {
     el.style.setProperty("--mx", `${e.clientX - r.left}px`);
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
+  const onMouseDown = (e) => {
+    down.current = { x: e.clientX, y: e.clientY };
+  };
+  // Open the link on a plain click, but not when the user dragged to
+  // select text (or clicked the company link itself, which navigates on its own).
+  const onClick = (e) => {
+    if (e.target.closest("a")) return;
+    const start = down.current;
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 5) return;
+    if (window.getSelection()?.toString()) return;
+    window.open(experience.link, "_blank", "noopener,noreferrer");
+  };
   return (
     <li
       ref={ref}
       onMouseMove={onMove}
+      onMouseDown={onMouseDown}
+      onClick={onClick}
       style={{ "--accent": experience.accent }}
       className="ns_xp_card"
     >
@@ -89,7 +104,16 @@ const ExperienceCard = ({ experience }) => {
         <div className="ns_xp_glow" />
         <div className="short">
           <div className="job">
-            <h3>{experience.company}{" "}<i className="icon-link" /></h3>
+            <h3>
+              <a
+                className="ns_xp_link"
+                href={experience.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {experience.company}{" "}<i className="icon-link" />
+              </a>
+            </h3>
             <span className="yellowColor">{experience.date}</span>
           </div>
           <div className="place">
@@ -99,12 +123,6 @@ const ExperienceCard = ({ experience }) => {
         <div className="text">
           <p>{experience.description}</p>
         </div>
-        <a
-          className="elisc_tm_full_link"
-          href={experience.link}
-          target="_blank"
-          rel="noopener noreferrer"
-        />
       </div>
     </li>
   );
