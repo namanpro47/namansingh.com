@@ -5,7 +5,7 @@ import VideoCard from "./VideoCard";
 import { videosData } from "./Content";
 
 const homeData = {
-  skills: ["Scrappy Engineer", "Problem Solver", "Passionate Creator", "Lifelong Coder"],
+  skills: ["Scrappy Engineer", "Agent Builder", "Problem Solver", "Passionate Creator"],
 };
 
 const Home = () => {
@@ -112,7 +112,7 @@ const Home = () => {
               </div>
               <div className="subtitle">
                 <p>
-                  I've been building software for <span className="blueColor">8+ years</span>, and scaling startups for <span className="blueColor">4+ years</span>, with no plans on slowing down. Shoot me a message on LinkedIn or email if I can help you or you can help me!
+                  I'm an AI engineer at <span className="blueColor">Nooks</span> building sales agents. Before that I founded MassApply, a recruiting-automation startup that grew to <span className="blueColor">13k users</span>. Shoot me a message on LinkedIn or email if I can help you or you can help me!
                 </p>
               </div>
               <div className="buttons">
