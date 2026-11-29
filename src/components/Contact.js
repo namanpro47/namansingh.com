@@ -148,7 +148,7 @@ const Contact = () => {
               <div className="gmap_canvas">
                 <img
                   width="100%"
-                  src="img/header-bg-crop.png"
+                  src="img/contact-stage.jpg"
                   frameBorder={0}
                   scrolling="no"
                   marginHeight={0}
