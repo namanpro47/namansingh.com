@@ -1,7 +1,8 @@
 import { Head, Html, Main, NextScript } from "next/document";
+import { SITE_TITLE } from "@/src/siteMeta";
 
 const SITE_URL = "https://namansingh.com/";
-const TITLE = "Naman's Portfolio";
+const TITLE = SITE_TITLE;
 const DESCRIPTION =
   "Naman Singh is an AI Engineer based out of San Francisco. He joined Nooks building out their sales agents. Naman also previously founded MassApply - a Recruiting Automation Startup that scaled to 13k users.";
 const OG_IMAGE = `${SITE_URL}og-image.png`;
@@ -13,7 +14,6 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-        <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <meta name="author" content="Naman Singh" />
         <meta name="theme-color" content="#5a4fcf" />
