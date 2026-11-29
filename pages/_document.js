@@ -1,7 +1,7 @@
 import { Head, Html, Main, NextScript } from "next/document";
 import { SITE_TITLE } from "@/src/siteMeta";
 
-const SITE_URL = "https://namansingh.com/";
+const SITE_URL = "https://www.namansingh.com/";
 const TITLE = SITE_TITLE;
 const DESCRIPTION =
   "Naman Singh is an AI Engineer based out of San Francisco. He joined Nooks building out their sales agents. Naman also previously founded MassApply - a Recruiting Automation Startup that scaled to 13k users.";
